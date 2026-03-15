@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neuralink Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-title">Neuralink Monitor</div>
+          <div class="brand-sub">Prototype Health Interface</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#monitor">Monitor</a>
+        <a href="#safety">Safety</a>
+        <button id="login-btn" class="ghost-btn" type="button">Login</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow">Brain-computer interface</p>
+          <h1>Understand neural signals with a calm, clear view.</h1>
+          <p class="lead">
+            Neuralink is a brain-computer interface concept that connects neural activity to
+            software. This prototype shows how a secure, clinician-friendly dashboard could
+            summarize neuro signals, wellness markers, and safety alerts in one place.
+            Access is intended to be proximity-gated: only when a registered Neuralink device
+            is nearby can a user authenticate with their username and password.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" id="open-dashboard">Open Live Monitor</button>
+            <button class="ghost-btn" type="button">Request Demo</button>
+          </div>
+          <p class="note">This is a demo experience with simulated data. Not medical advice.</p>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-card">
+            <div class="panel-title">Signal Health</div>
+            <div class="panel-value">98%</div>
+            <div class="panel-caption">Stable neural signal quality</div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-title">Cognitive Load</div>
+            <div class="panel-value">Moderate</div>
+            <div class="panel-caption">Balanced engagement</div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-title">Alert Status</div>
+            <div class="panel-value ok">Normal</div>
+            <div class="panel-caption">No safety triggers</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="monitor">
+        <div class="section-header">
+          <h2>Live Monitoring Dashboard</h2>
+          <p>Track alcohol levels, neural rhythm changes, and cognitive wellness at a glance.</p>
+        </div>
+        <div class="dashboard" id="dashboard">
+          <div class="tile">
+            <div class="tile-label">Blood Alcohol (BAC)</div>
+            <div class="tile-value" id="bac">0.00%</div>
+            <div class="tile-meta">Safe range &lt; 0.02%</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Neural Coherence</div>
+            <div class="tile-value" id="coherence">92%</div>
+            <div class="tile-meta">Stable synchrony</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Stress Index</div>
+            <div class="tile-value" id="stress">Low</div>
+            <div class="tile-meta">Breathing normal</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Sleep Debt</div>
+            <div class="tile-value" id="sleep">1.2h</div>
+            <div class="tile-meta">Within tolerance</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Seizure Risk</div>
+            <div class="tile-value" id="risk">0.4%</div>
+            <div class="tile-meta">No anomalies</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Focus Stability</div>
+            <div class="tile-value" id="focus">High</div>
+            <div class="tile-meta">Sustained attention</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Neural Rhythm Trend</h3>
+              <p>Simulated signal energy over the last 60 minutes.</p>
+            </div>
+            <div class="legend">
+              <span class="legend-dot"></span>
+              Alpha band
+            </div>
+          </div>
+          <canvas id="trend" width="960" height="260" aria-label="Neural rhythm chart"></canvas>
+        </div>
+      </section>
+
+      <section class="section" id="safety">
+        <div class="section-header">
+          <h2>Safety and Privacy</h2>
+          <p>Designed for secure monitoring with privacy-first data handling.</p>
+        </div>
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>Encrypted Streams</h3>
+            <p>All neural data is end-to-end encrypted with access controls for authorized clinicians.</p>
+          </div>
+          <div class="info-card">
+            <h3>Alert Thresholds</h3>
+            <p>Configurable limits for alcohol levels, seizures, or stress spikes trigger notifications.</p>
+          </div>
+          <div class="info-card">
+            <h3>Human-in-the-Loop</h3>
+            <p>Automated insights always pair with clinician review to prevent false alarms.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Prototype UI for monitoring neural signals and wellness markers.</div>
+      <div>© 2026 Neuralink Monitor</div>
+    </footer>
+
+    <div class="modal" id="login-modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Secure Access</h3>
+          <button class="ghost-btn" id="close-modal" type="button">Close</button>
+        </div>
+        <p class="modal-copy">
+          Access is restricted to authorized users. A registered Neuralink device must be nearby,
+          and then the user can authenticate with their username and password.
+        </p>
+        <div class="modal-actions">
+          <input id="password-input" type="password" placeholder="Password" />
+          <button class="primary-btn" id="submit-password" type="button">Unlock</button>
+        </div>
+        <p class="modal-hint" id="password-hint">Hint: Use the provided project password.</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
